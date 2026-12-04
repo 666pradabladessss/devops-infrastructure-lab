@@ -6,6 +6,9 @@ services:
     ports:
       - "8086:8000"
     restart: unless-stopped
+    networks:
+      frontend_net:
+      backend_net:
     environment:
       DB_HOST: postgres
       DB_NAME: appdb
@@ -27,6 +30,8 @@ services:
     container_name: lab-postgres
     image: postgres:16
     restart: unless-stopped
+    networks:
+      backend_net:
     environment:
       POSTGRES_DB: appdb
       POSTGRES_USER: appuser
@@ -44,6 +49,8 @@ services:
     container_name: lab-redis
     image: redis:7-alpine
     restart: unless-stopped
+    networks:
+      backend_net:
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -54,3 +61,9 @@ services:
 
 volumes:
   postgres_data:
+
+networks:
+  frontend_net:
+    driver: bridge
+  backend_net:
+    driver: bridge
