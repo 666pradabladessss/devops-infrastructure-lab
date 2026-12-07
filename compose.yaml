@@ -4,6 +4,8 @@ services:
     image: lab-backend:v2
     build: ./backend
     restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
     networks:
       frontend_net:
       backend_net:
